@@ -1,0 +1,9 @@
+{
+  "name": "pogocart",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "typecheck": "tsc --noEmit", "test": "tsx --test src/files.test.ts" },
+  "dependencies": { "@clack/prompts": "^1.9.1", "@pogocart/core": "*", "drizzle-orm": "^0.45.4", "zod": "^4.6.7" }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "pogocart-monorepo",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "npm@11.9.0",
+  "engines": { "node": ">=22" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "npm run start -w @pogocart/store",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "pogo": "tsx packages/cli/src/index.ts",
+    "setup": "npm run -s pogo -- setup",
+    "doctor": "npm run -s pogo -- doctor",
+    "db:generate": "npm run generate -w @pogocart/core"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "turbo": "^2.11.19",
+    "typescript": "^7.1.2"
+  }
+}

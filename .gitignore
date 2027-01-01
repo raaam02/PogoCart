@@ -1,0 +1,20 @@
+# private notes
+*.local.md
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+.next/
+.turbo/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# embedded demo database, local uploads
+.data/
+# Written by Next.js
+apps/store/AGENTS.md
