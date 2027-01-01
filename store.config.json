@@ -1,0 +1,28 @@
+{
+  "$schema": "./packages/core/store.schema.json",
+  "store": {
+    "name": "Pogo Goods",
+    "tagline": "Good things for every room.",
+    "description": "Lamps, mugs, bags and desk pieces in colours that lift the day.",
+    "supportEmail": "help@example.com",
+    "currency": "USD",
+    "locale": "en-US",
+    "countries": ["US", "CA", "GB", "AU", "IN"]
+  },
+  "brand": {
+    "primary": "#1F4BFF",
+    "accent": "#FF7A45",
+    "font": "bricolage",
+    "radius": 14,
+    "mode": "light"
+  },
+  "auth": {
+    "provider": "auto",
+    "methods": ["email", "google", "phone"]
+  },
+  "payments": ["stripe", "cod"],
+  "storage": "local",
+  "email": "console",
+  "shipping": { "flatRate": 6, "freeOver": 100 },
+  "tax": { "rate": 0, "inclusive": true, "label": "Tax" }
+}

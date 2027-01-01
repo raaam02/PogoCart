@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "store": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shown in the header, emails and page titles"
+        },
+        "tagline": {
+          "default": "",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Used by search engines",
+          "type": "string"
+        },
+        "supportEmail": {
+          "type": "string",
+          "format": "email",
+          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+        },
+        "currency": {
+          "default": "USD",
+          "description": "ISO 4217 code",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "locale": {
+          "default": "en-US",
+          "description": "Controls number and date formatting",
+          "type": "string"
+        },
+        "countries": {
+          "default": [
+            "US"
+          ],
+          "description": "Countries you ship to",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "supportEmail"
+      ],
+      "additionalProperties": false
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "default": "#1F4BFF",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "default": "#FF7A45",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "font": {
+          "default": "bricolage",
+          "type": "string",
+          "enum": [
+            "bricolage",
+            "figtree",
+            "fraunces",
+            "geist"
+          ]
+        },
+        "radius": {
+          "default": 14,
+          "description": "Corner radius in pixels",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "mode": {
+          "default": "light",
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "default": "auto",
+          "description": "auto uses Clerk when its keys are set and Better Auth otherwise",
+          "type": "string",
+          "enum": [
+            "auto",
+            "clerk",
+            "better-auth"
+          ]
+        },
+        "methods": {
+          "default": [
+            "email"
+          ],
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "email",
+              "google",
+              "phone"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "payments": {
+      "default": [
+        "cod"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "stripe",
+          "cod"
+        ]
+      }
+    },
+    "storage": {
+      "default": "local",
+      "type": "string",
+      "enum": [
+        "local",
+        "s3",
+        "r2",
+        "cloudinary"
+      ]
+    },
+    "email": {
+      "default": "console",
+      "type": "string",
+      "enum": [
+        "console",
+        "resend"
+      ]
+    },
+    "shipping": {
+      "type": "object",
+      "properties": {
+        "flatRate": {
+          "default": 0,
+          "description": "In your currency, e.g. 5.99",
+          "type": "number",
+          "minimum": 0
+        },
+        "freeOver": {
+          "default": null,
+          "description": "Free shipping from this subtotal",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "tax": {
+      "type": "object",
+      "properties": {
+        "rate": {
+          "default": 0,
+          "description": "Percent",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "inclusive": {
+          "default": true,
+          "description": "true when product prices already include tax",
+          "type": "boolean"
+        },
+        "label": {
+          "default": "Tax",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "store",
+    "brand",
+    "auth",
+    "shipping",
+    "tax"
+  ],
+  "additionalProperties": false
+}

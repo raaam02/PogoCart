@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["store.config.json", ".env"],
+  "globalPassThroughEnv": ["*"],
+  "tasks": {
+    "build": { "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"] },
+    "dev": { "cache": false, "persistent": true },
+    "typecheck": { "outputs": [] },
+    "test": { "outputs": [] }
+  }
+}
